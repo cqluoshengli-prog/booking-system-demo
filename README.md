@@ -1,5 +1,7 @@
 # 轻预约 · 预约报名管理系统 Demo
 
+GitHub 仓库：https://github.com/cqluoshengli-prog/booking-system-demo
+
 一个可运行的全栈 Demo：用户在线提交预约/报名，后台登录后查看、筛选、改状态、导出 CSV。
 
 - 前端：Vue 3 + Vue Router（hash 路由，响应式）
