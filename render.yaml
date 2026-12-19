@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: booking-system-demo
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 18.20.4
+      - key: JWT_SECRET
+        generateValue: true

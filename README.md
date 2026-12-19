@@ -107,7 +107,42 @@ admins(
 )
 ```
 
-## 部署建议
+## 部署（Render）
+
+仓库已包含 Render Blueprint 文件 `render.yaml` 和 `.node-version`（Node 18.20.4）。
+
+### 方式一：Blueprint（推荐）
+
+1. 登录 [Render](https://render.com)，点击 **New → Blueprint**。
+2. 连接 GitHub 仓库 `cqluoshengli-prog/booking-system-demo`。
+3. Render 会读取 `render.yaml`，自动创建 Web Service：
+   - Runtime：Node
+   - Plan：Free
+   - Region：Singapore
+   - Build Command：`npm install`
+   - Start Command：`npm start`
+   - Health Check：`/api/health`
+   - 环境变量：`NODE_VERSION=18.20.4`、`JWT_SECRET`（自动生成）
+4. 点击 **Apply**，等待构建完成，拿到 `https://booking-system-demo.onrender.com` 之类的地址。
+
+### 方式二：手动创建 Web Service
+
+- **New → Web Service** → 连接 `booking-system-demo`
+- Runtime：Node
+- Build Command：`npm install`
+- Start Command：`npm start`
+- 环境变量：
+  - `NODE_VERSION=18.20.4`
+  - `JWT_SECRET=自己生成一串随机字符`
+- Health Check Path：`/api/health`
+
+### 免费实例说明
+
+- 免费实例约 15 分钟无访问会休眠，首次访问需要等待几十秒唤醒。
+- 免费实例磁盘是临时的：重新部署或重启后 `data/booking.db` 会重置，自动恢复 6 条演示数据（管理员 `admin / admin123` 也会重建）。
+- 正式项目建议加持久磁盘（Persistent Disk），或把 SQLite 换成 MySQL/PostgreSQL。
+
+## 其他部署方式
 
 - 单机部署：服务器安装 Node 12+，`npm install --production`，用 pm2 守护 `node server/index.js`，Nginx 反向代理到 3000 端口。
 - 数据备份：备份 `data/booking.db` 即可。
