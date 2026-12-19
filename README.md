@@ -1,6 +1,7 @@
 # 轻预约 · 预约报名管理系统 Demo
 
-GitHub 仓库：https://github.com/cqluoshengli-prog/booking-system-demo
+- 在线 Demo：https://booking-system-demo-5iu6.onrender.com
+- GitHub 仓库：https://github.com/cqluoshengli-prog/booking-system-demo
 
 一个可运行的全栈 Demo：用户在线提交预约/报名，后台登录后查看、筛选、改状态、导出 CSV。
 
