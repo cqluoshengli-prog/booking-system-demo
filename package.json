@@ -1,0 +1,22 @@
+{
+  "name": "booking-system-demo",
+  "version": "1.0.0",
+  "description": "预约报名管理系统 Demo：Vue 3 + Node.js/Express + SQLite + JWT",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": ["vue3", "express", "sqlite", "jwt", "booking", "fullstack"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^7.6.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^8.5.1",
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
+  }
+}
